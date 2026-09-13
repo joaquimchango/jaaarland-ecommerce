@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { AuthContext } from "../context/auth.context";
 import Navbar from "./navbar";
 import UserIcon from "./ui/userIcon";
-import CartShoppingIcon from "./ui/shoppingIcon";
+import ShoppingCartIcon from "./ui/shoppingIcon";
 
 export default function Header() {
   const { isLoggedIn } = useContext(AuthContext);
@@ -33,7 +33,7 @@ export default function Header() {
             aria-label="Shopping cart"
             className="flex-row h-9 w-9 items-center justify-center rounded-full bg-white/5 text-white transition hover:bg-white/10"
           >
-            <CartShoppingIcon size={8} color="#ffffff" strokeWidth={2} />
+            <ShoppingCartIcon size={30} color="#ffffff" strokeWidth={2} />
           </Link>
         </div>
       </div>

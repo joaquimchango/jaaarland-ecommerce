@@ -28,17 +28,17 @@ export default function Navbar() {
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuLink >
-              <Link to="/profile">Featured products</Link>
+              <Link to="/category/Candles">Candles</Link>
             </NavigationMenuLink>
            </NavigationMenuItem> 
            <NavigationMenuItem>
             <NavigationMenuLink >
-              <Link to="/profile">Spice Jars</Link>
+              <Link to="/category/Spices%20Grinders">Spice Grinders</Link>
             </NavigationMenuLink>
            </NavigationMenuItem> 
            <NavigationMenuItem>
             <NavigationMenuLink >
-              <Link to="/profile">Candle jars</Link>
+              <Link to="/category/Spice%20Sets">Sets</Link>
             </NavigationMenuLink>
            </NavigationMenuItem> 
         </NavigationMenuList>

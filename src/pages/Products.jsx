@@ -1,12 +1,8 @@
-import { useEffect, useMemo, useState, useParams } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useParams } from 'react-router-dom'
 import { CategoryFilter1 } from '../components/category-filter-1'
 import { ProductCard2 } from '../components/product-card-2'
-import { getProducts } from '../services/productsServices'
-
-
-const {category} = useParams()
-
-
+import { getProducts, getProductsByCategory } from '../services/productsServices'
 
 const normalizeCategory = (value = '') =>
   String(value)
@@ -23,6 +19,7 @@ const priceRangeMap = {
 }
 
 export default function Products() {
+  const { category } = useParams()
   const [products, setProducts] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
@@ -34,7 +31,10 @@ export default function Products() {
     const fetchProducts = async () => {
       try {
         setLoading(true)
-        const response = await getProducts()
+        const categoryParam = category?.trim()
+        const response = categoryParam
+          ? await getProductsByCategory(categoryParam)
+          : await getProducts()
         const nextProducts = Array.isArray(response) ? response : Array.isArray(response?.products) ? response.products : []
         setProducts(nextProducts)
       } catch (error) {
@@ -44,26 +44,8 @@ export default function Products() {
         setLoading(false)
       }
     }
-
-    const fetchProductWithCategory = async () =>{
-        
-       try{
-        const response = await getProductsByCategory(category)
-        const nextProducts = Array.isArray(response) ? response : Array.isArray(response?.products) ? response.products : []
-        setProducts(nextProducts)
-       }catch(error){
-        console.error('Error fetching products for catalog:', error)
-        setProducts([])
-       }
-
-    }
- 
-    if(category){
-      fetchProductWithCategory()
-    }
-    
     fetchProducts()
-  }, [])
+  }, [category])
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
@@ -134,7 +116,7 @@ export default function Products() {
       ) : (
         <ProductCard2
           products={filteredProducts}
-          title='All Products'
+          title= { category? `${category}` : 'All Products'}
           subtitle={
             searchQuery || selectedCategory !== 'all' || selectedPriceRange !== 'all'
               ? `Showing ${filteredProducts.length} result${filteredProducts.length === 1 ? '' : 's'} for your selection`
