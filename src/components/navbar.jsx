@@ -15,29 +15,29 @@ export default function Navbar() {
           <NavigationMenuItem>
             <NavigationMenuTrigger>Menu</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <NavigationMenuLink asChild>
-                <Link to="/home">Home</Link>
+              <NavigationMenuLink >
+                <Link to="/">Home</Link>
               </NavigationMenuLink>
-              <NavigationMenuLink asChild>
+              <NavigationMenuLink >
                 <Link to="/login">Login</Link>
               </NavigationMenuLink>
-              <NavigationMenuLink asChild>
-                <Link to="/register">Register</Link>
+              <NavigationMenuLink >
+                <Link to="/signup">Register</Link>
               </NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuLink asChild>
+            <NavigationMenuLink >
               <Link to="/profile">Featured products</Link>
             </NavigationMenuLink>
            </NavigationMenuItem> 
            <NavigationMenuItem>
-            <NavigationMenuLink asChild>
+            <NavigationMenuLink >
               <Link to="/profile">Spice Jars</Link>
             </NavigationMenuLink>
            </NavigationMenuItem> 
            <NavigationMenuItem>
-            <NavigationMenuLink asChild>
+            <NavigationMenuLink >
               <Link to="/profile">Candle jars</Link>
             </NavigationMenuLink>
            </NavigationMenuItem> 

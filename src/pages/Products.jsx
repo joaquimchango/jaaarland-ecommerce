@@ -1,7 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useParams } from 'react'
 import { CategoryFilter1 } from '../components/category-filter-1'
 import { ProductCard2 } from '../components/product-card-2'
 import { getProducts } from '../services/productsServices'
+
+
+const {category} = useParams()
+
+
 
 const normalizeCategory = (value = '') =>
   String(value)
@@ -40,6 +45,23 @@ export default function Products() {
       }
     }
 
+    const fetchProductWithCategory = async () =>{
+        
+       try{
+        const response = await getProductsByCategory(category)
+        const nextProducts = Array.isArray(response) ? response : Array.isArray(response?.products) ? response.products : []
+        setProducts(nextProducts)
+       }catch(error){
+        console.error('Error fetching products for catalog:', error)
+        setProducts([])
+       }
+
+    }
+ 
+    if(category){
+      fetchProductWithCategory()
+    }
+    
     fetchProducts()
   }, [])
 

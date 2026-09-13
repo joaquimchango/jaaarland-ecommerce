@@ -11,6 +11,7 @@ export default function Cartpage() {
       try {
         const currentCart = await getCart()
         setCart(currentCart)
+        console.log(currentCart)
       } catch (error) {
         console.error('Unable to fetch cart:', error)
         setCart(null)

@@ -6,16 +6,39 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
+import { useState, useEffect } from 'react'
 
-import { orderSummary } from "@/components/data/checkout-form-1-data"
+import { getCart } from "@/services/cartService"
 
 export function CheckoutForm1OrderSummary({
   promoCode,
   onPromoCodeChange
 }) {
-  const subtotal = orderSummary.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-  const total =
-    subtotal + orderSummary.shipping + orderSummary.tax - orderSummary.discount - orderSummary.promoDiscount
+
+
+  const [orderSummary, setOrderSummary] = useState({ products: [] })
+  const subTotal = orderSummary.products.reduce(
+    (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 0),
+    0
+  )
+
+  useEffect(() => {
+    const getCartSummary = async()=>{
+
+      const cartSummary = await getCart()
+      console.log('cart',cartSummary)
+      setOrderSummary(cartSummary)
+    }
+
+    getCartSummary()
+
+  }, [])
+   
+   
+    // not FORGET to add shipping cost + taxes minus discount minus promoDiscounts 
+
+
+
 
   return (
     <Card className='sticky top-8'>
@@ -24,12 +47,12 @@ export function CheckoutForm1OrderSummary({
       </CardHeader>
       <CardContent className='flex flex-col gap-4'>
         <div className='flex flex-col gap-4'>
-          {orderSummary.items.map(item => (
-            <div key={item.id} className='flex gap-4'>
+          {orderSummary.products.map(item => (
+            <div key={item.product._id} className='flex gap-4'>
               <div className='relative'>
                 <img
-                  src={item.image}
-                  alt={item.name}
+                  src={item.product.image}
+                  alt={item.product.name}
                   className='size-16 rounded-lg object-cover' />
                 <Badge
                   variant='secondary'
@@ -38,9 +61,9 @@ export function CheckoutForm1OrderSummary({
                 </Badge>
               </div>
               <div className='min-w-0 flex-1'>
-                <h4 className='truncate text-sm font-medium'>{item.name}</h4>
-                <p className='text-muted-foreground text-xs'>{item.variant}</p>
-                <p className='mt-1 text-sm font-medium'>${item.price}</p>
+                <h4 className='truncate text-sm font-medium'>{item.product.name}</h4>
+                {item.product.variant && <p className='text-muted-foreground text-xs'>{item.product.variant}</p>}
+                <p className='mt-1 text-sm font-medium'>${item.product.price}</p>
               </div>
             </div>
           ))}
@@ -70,18 +93,18 @@ export function CheckoutForm1OrderSummary({
         <div className='flex flex-col gap-2'>
           <div className='flex justify-between text-sm'>
             <span className='text-muted-foreground'>Subtotal</span>
-            <span>${subtotal.toFixed(2)}</span>
+            <span>${subTotal.toFixed(2)}</span>
           </div>
           <div className='flex justify-between text-sm'>
             <span className='text-muted-foreground flex items-center gap-1'>
               <Truck className='size-3' aria-hidden='true' />
               Shipping
             </span>
-            <span>${orderSummary.shipping.toFixed(2)}</span>
+            <span>{orderSummary.shipping === 0 ? 'Free' : Number(orderSummary.shipping || 0).toFixed(2)}</span>
           </div>
           <div className='flex justify-between text-sm'>
             <span className='text-muted-foreground'>Tax</span>
-            <span>${orderSummary.tax.toFixed(2)}</span>
+            <span>${Number(orderSummary.tax || 0).toFixed(2)}</span>
           </div>
           {orderSummary.promoDiscount > 0 ? (
             <div className='flex justify-between text-sm text-green-600'>
@@ -98,7 +121,7 @@ export function CheckoutForm1OrderSummary({
 
         <div className='flex justify-between font-semibold'>
           <span>Total</span>
-          <span>${total.toFixed(2)}</span>
+          <span>${subTotal.toFixed(2)}</span>
         </div>
 
         <div className='flex flex-col gap-3 pt-4'>

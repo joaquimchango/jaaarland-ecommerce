@@ -8,7 +8,7 @@ import { Separator } from '@/components/ui/separator'
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card'
 import { ShoppingCart1SpinningCounter } from './shopping-cart-1-spinning-counter'
 import { cn } from '@/lib/utils'
-import { removeFromCart, updateQuantity as updateCartQuantity } from '@/services/cartService'
+import { removeFromCart, updateQuantity as updateCartQuantity, updateCart } from '@/services/cartService'
 
 export function ShoppingCart1({ cart }) {
   const navigate = useNavigate()
@@ -19,7 +19,7 @@ export function ShoppingCart1({ cart }) {
     const normalizedItems = Array.isArray(cart?.products)
       ? cart.products.map((item, index) => {
           const product = item?.product || {}
-          const productId = product?._id || item?.product || `item-${index}`
+          const productId = item.product?._id || item?.product || `item-${index}`
           const image =
             product?.image ||
             product?.images?.[0] ||

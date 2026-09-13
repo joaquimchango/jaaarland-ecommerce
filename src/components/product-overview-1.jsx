@@ -30,6 +30,7 @@ export function ProductOverview1() {
       : productDetails.images
 
   useEffect(() => {
+
     const fetchProduct = async () => {
       if (!id) {
         setProduct(productDetails)
@@ -171,9 +172,6 @@ export function ProductOverview1() {
                 className='h-11 flex-1 cursor-pointer rounded-full px-8'
                 size='lg'
                 onClick={async () => {
-                  if (!isLoggedIn) {
-                    return
-                  }
 
                   try {
                     if (!currentProductId) {

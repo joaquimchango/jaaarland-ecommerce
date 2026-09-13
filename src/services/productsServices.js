@@ -6,6 +6,11 @@ export const getProducts = async () => {
   return response.data
 }
 
+export const getProductsByCategory = async (category) => {
+  const response = await api.get(`/api/products/category/${category}`)
+  return response.data
+}
+
 export const getProduct = async (id) => {
   const response = await api.get(`/api/products/${id}`)
   return response.data

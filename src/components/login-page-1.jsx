@@ -37,7 +37,7 @@ export function LoginPage1() {
 
     try {
       const response = await login(formData)
-      const token = response?.authToken || response?.token
+      const token = response?.authToken || response?.token || response?.data
 
       if (!token) {
         throw new Error('Authentication token was not returned by the server.')
